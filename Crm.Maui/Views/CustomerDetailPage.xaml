@@ -10,12 +10,15 @@
         <viewmodels:CustomerDetailViewModel/>
     </ContentPage.BindingContext>
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Text="Editar"
+            Command="{Binding Path=ShowEditFormCommand}"/>
+    </ContentPage.ToolbarItems>
 
     <VerticalStackLayout Padding="16">
-        
-            <Label 
-              Text="Id:"
-            
+        <Label 
+              Text="Id:"      
             />
             <Label 
                 Text="{Binding Path=Customer.Id} "

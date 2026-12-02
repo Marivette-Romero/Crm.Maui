@@ -36,8 +36,9 @@ namespace Crm.Maui.ViewsModels
         {
             await Shell.Current.GoToAsync(nameof(CustomerEditPage), parameters: new Dictionary<string, object>
             {
-                {"ParameterRefreshAction",(Func<Customer,Task>) RefreshAddedAsync},
-                {"Item", new Customer() }
+                {"ParentRefreshAction",(Func<Customer,Task>) RefreshAddedAsync},//Refresca en caso de modificación
+                {"Item", new Customer() },
+                {"IsNewItem", true }
             });
         }
 
@@ -64,9 +65,26 @@ namespace Crm.Maui.ViewsModels
         {
             await Shell.Current.GoToAsync(nameof(CustomerDetailPage), parameters: new Dictionary<string, object>
             {
-                //{"ParentRefreshAction",(Func<Customer,Task>) RefreshEditedAddedAsync},
-                {"Item", customer }
+                {"ParentRefreshAction",(Func<Customer,Task>) RefreshEditedAddedAsync},
+                {"Item", customer },
+                {"IsNewItem",false }
             });
+        }
+        public async Task RefreshEditedAddedAsync(Customer updatedCustomer)
+        {
+            int editedItemIndex = -1;
+            await Task.Run(() =>
+            {
+                editedItemIndex = Customers.Select ((customer, index) => new { customer, index })
+                .First(item => item.customer.Id == updatedCustomer.Id).index;
+
+
+            });
+            if (editedItemIndex == -1)
+            {
+                return;
+            }
+            Customers[editedItemIndex] = updatedCustomer;
         }
     }
 }
